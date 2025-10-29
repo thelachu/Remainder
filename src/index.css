@@ -1,0 +1,38 @@
+body {
+  font-family: "Poppins", sans-serif;
+}
+:root {
+  --primary-color: hsl(0, 0%, 10%);
+  --secondary-color: hsl(0, 0%, 20%);
+  --muted-color: hsl(0, 0%, 30%);
+  --white-font: hsl(0, 0%, 95%);
+  --black-font: hsl(0, 0%, 0%);
+  --box-shadow: 0 1px 2px 3px hsl(0, 0%, 30%);
+}
+body::selection {
+  color: var(--primary-color);
+  background-color: var(--white-font);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  background-color: var(--primary-color);
+}
+.container {
+  width: 50%;
+  margin: 50px auto;
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 500px;
+  box-shadow: var(--box-shadow);
+}
+h1 {
+  text-align: center;
+  text-wrap: wrap;
+}
