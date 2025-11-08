@@ -9,6 +9,14 @@ body {
   --black-font: hsl(0, 0%, 0%);
   --box-shadow: 0 1px 2px 3px hsl(0, 0%, 30%);
 }
+/* :root {
+  --primary-color: hsl(0, 0%, 95%);
+  --secondary-color: hsl(0, 0%, 80%);
+  --muted-color: hsl(0, 0%, 70%);
+  --white-font: hsl(0, 0%, 0%);
+  --black-font: hsl(0, 0%, 90%);
+  --box-shadow: 0 1px 2px 3px hsl(0, 0%, 70%);
+} */
 body::selection {
   color: var(--primary-color);
   background-color: var(--white-font);
@@ -23,7 +31,7 @@ html {
   background-color: var(--primary-color);
 }
 .container {
-  width: 50%;
+  width: 70%;
   margin: 50px auto;
   background-color: var(--secondary-color);
   color: white;
@@ -35,4 +43,19 @@ html {
 h1 {
   text-align: center;
   text-wrap: wrap;
+}
+@media (max-width: 470px) {
+  .inputContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .container {
+    width: 75%;
+    height: 80%;
+  }
+  h1 {
+    font-size: 14px;
+  }
 }

@@ -36,11 +36,26 @@
   justify-content: center;
   background-color: var(--white-font);
 }
-.binImg:hover {
-  transform: scale(1.08);
-}
+
 .buttons {
   display: flex;
   gap: 4px;
   box-shadow: var(--box-shadow);
+}
+.alarmImg {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white-font);
+  color: var(--black-font);
+}
+.binImg:hover {
+  transform: scale(1.08);
+}
+.alarmImg:hover {
+  transform: scale(1.08);
 }

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "./InputHolder.css";
 import Tasks from "../Tasks/Tasks";
-import alarm from "../../Assets/alarm.svg";
 import CompletedTasks from "../CompletedTasks";
 
 function InputHolder() {
@@ -44,13 +43,13 @@ function InputHolder() {
       })
     );
   }
-  console.log(completedTasks);
-  function completedTaskFun(task) {
+
+  function completedTaskFun(task, time) {
     let completed = myTasks.filter((t) => {
-      return t.name === task;
+      return t.name === task && t.time === time;
     });
     let afterFiltering = myTasks.filter((t) => {
-      return t.name !== task;
+      return t.name !== task || t.time !== time;
     });
     setCompletedTasks((prev) => [...prev, ...completed]);
     setMyTasks(afterFiltering);
@@ -64,19 +63,22 @@ function InputHolder() {
           type="text"
           onChange={inputvalue}
           value={newTask}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              addTask();
+            }
+          }}
         />
         <button className="addBtn" title="Add Task" onClick={addTask}>
           ADD
         </button>
-        <button className="addBtn" title="Set Remainder">
-          <img src={alarm} className="alarmImg"></img>
-        </button>
-        <button
+
+        {/* <button
           className="addBtn"
           title="
         Change Theme">
           Light Mode
-        </button>
+        </button> */}
       </div>
 
       {myTasks.map((task, i) => (

@@ -1,6 +1,7 @@
 import "./Tasks.css";
 import bin from "../../Assets/trash-solid-full.svg";
 import tick from "../../Assets/circle-check-solid-full.svg";
+import alarm from "../../Assets/alarm.svg";
 
 function Tasks({ task, time, deleteTask, completedTaskFun }) {
   return (
@@ -11,11 +12,14 @@ function Tasks({ task, time, deleteTask, completedTaskFun }) {
           <p>{time}</p>
         </pre>
         <div className="buttons">
+          <button className="btn" title="Set Remainder">
+            <img src={alarm} className="alarmImg"></img>
+          </button>
           <button
             title="Mark Completed"
             className="btn"
             onClick={() => {
-              completedTaskFun(task);
+              completedTaskFun(task, time);
             }}>
             <img
               src={tick}
